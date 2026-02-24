@@ -30,7 +30,7 @@ function renderEyeglasses(frameType, handleType) {
     preview.innerHTML = svgContent;
 }
 
-// Add event listeners
+// Add event listeners for controls
 document.querySelectorAll('.frame-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
         // Update state
@@ -61,3 +61,28 @@ document.querySelectorAll('.handle-btn').forEach(btn => {
 
 // Initial render
 renderEyeglasses(currentFrame, currentHandle);
+
+
+// Step Navigation Logic
+const stepFrames = document.getElementById('step-frames');
+const stepHandles = document.getElementById('step-handles');
+const stepFinish = document.getElementById('step-finish');
+
+const btnToHandles = document.getElementById('next-to-handles');
+const btnToFinish = document.getElementById('next-to-finish');
+const btnRestart = document.getElementById('restart');
+
+btnToHandles.addEventListener('click', () => {
+    stepFrames.classList.add('hidden');
+    stepHandles.classList.remove('hidden');
+});
+
+btnToFinish.addEventListener('click', () => {
+    stepHandles.classList.add('hidden');
+    stepFinish.classList.remove('hidden');
+});
+
+btnRestart.addEventListener('click', () => {
+    stepFinish.classList.add('hidden');
+    stepFrames.classList.remove('hidden');
+});
