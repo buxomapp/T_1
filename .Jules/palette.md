@@ -1,0 +1,3 @@
+## 2026-02-28 - Added Multi-step A11y and Screen Reader Context
+**Learning:** This app uses a vanilla JS multi-step wizard and dynamic SVG preview. Simply hiding/showing divs (`.hidden`) meant screen readers were not alerted when a user clicked "Next" to progress to the next step.
+**Action:** Used programmatic focus management: adding `tabindex="-1"` to the step `<h3>` headers and calling `.focus()` on them during JS transitions. Also used `aria-pressed` for frame/handle selection toggles and a dynamic `aria-label` on the SVG preview to announce the designed eyeglasses to screen readers. Added `h3:focus { outline: none; }` to keep the UI clean.
