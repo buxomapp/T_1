@@ -1,0 +1,3 @@
+## 2024-05-24 - Managing Focus in Multi-Step Wizard Flows
+**Learning:** When navigating between dynamically displayed steps in a single-page application (e.g., hiding one div and showing another), assistive technologies may not announce the new context, and keyboard focus may be lost or placed unpredictably.
+**Action:** Always add `tabindex="-1"` to the primary heading (e.g., `<h3>`) of each step and programmatically call `.focus()` on it when the step becomes visible. This ensures the new context is announced and maintains a logical tab order for keyboard users.
