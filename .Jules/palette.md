@@ -1,0 +1,3 @@
+## 2024-10-24 - Single-Page Wizard Focus Management
+**Learning:** When toggling the visibility of sections in a single-page app wizard (like hiding step 1 and showing step 2), screen readers can lose context and keyboard users lose their focus position. The visual change isn't always announced.
+**Action:** Add `tabindex="-1"` to the heading (`<h3>`) of each step. When navigating to a new step via JavaScript, programmatically call `.focus()` on that heading. This ensures the new context is immediately announced to screen readers and provides a logical starting point for keyboard navigation in the new step.
