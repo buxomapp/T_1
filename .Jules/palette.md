@@ -1,0 +1,3 @@
+## 2024-03-04 - Screen Reader Support for Multi-step Configurator
+**Learning:** Single-page visual configurators often break screen reader experiences by silently updating visual previews and replacing DOM sections without focus management. Dynamic SVGs don't convey state, and hidden/shown step containers leave focus trapped or lost.
+**Action:** When working on SPAs with steps, apply `role="img"` and dynamically update `aria-label`s on visual previews to summarize current selections. Always add `tabindex="-1"` to section headings and `.focus()` them programmatically on "Next" transitions to carry screen reader context forward.
