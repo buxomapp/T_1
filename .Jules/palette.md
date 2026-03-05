@@ -1,0 +1,3 @@
+## 2024-05-24 - Multi-step SPA Focus Management
+**Learning:** In single-page applications with multi-step flows (like the eyeglasses designer), dynamically hiding and showing steps can cause screen readers and keyboard navigation to lose context if focus isn't actively managed. The user clicks "Next", the content changes, but their focus remains on the button they just clicked (or is dropped entirely if the button is hidden).
+**Action:** Always programmatically move focus to a logical element in the newly revealed step. A good pattern is to add `tabindex="-1"` to the step's main heading (e.g., `<h3>`) and call `.focus()` on it when the step becomes active. This forces screen readers to announce the new context and resets the tab order logically.
