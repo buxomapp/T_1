@@ -1,0 +1,3 @@
+## 2024-05-24 - Focus Management in SPA Step Navigation
+**Learning:** When navigating between distinct logical steps or views in a Single Page Application (like a multi-step form or wizard) where the DOM is hidden/shown, focus is easily lost if not managed programmatically. When focus is lost, keyboard users and screen reader users may end up at the top of the document or in a disconnected state, severely harming accessibility.
+**Action:** When transitioning between logical views or steps, programmatically set focus to a prominent, relevant element in the new view (typically a heading `h1`-`h6`). This element must have `tabindex="-1"` so it can receive programmatic focus without interfering with the regular tab order.
