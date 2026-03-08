@@ -1,0 +1,3 @@
+## 2026-03-08 - Focus Management in Multi-step Wizards
+**Learning:** In multi-step wizards or flows where parts of the page are hidden and revealed dynamically (like via 'hidden' classes), screen reader and keyboard focus is easily lost if not managed properly. Adding `tabindex="-1"` to the heading of each step and programmatically focusing it when the step is revealed preserves the context for accessibility users without interfering with the natural tab order.
+**Action:** Always programmatically move focus to the new section's heading (using `.focus()`) and ensure the heading has `tabindex="-1"` whenever building multi-step or tab-like components.
