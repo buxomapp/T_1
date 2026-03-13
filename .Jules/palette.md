@@ -1,0 +1,3 @@
+## 2026-03-13 - Focus Management in Multi-Step UI Flows
+**Learning:** During multi-step flows where DOM sections are shown/hidden, screen reader and keyboard focus is lost when the current 'Next' button is hidden. Users are not automatically oriented to the new step content. Setting `tabindex="-1"` on the section heading and programmatically focusing it upon transition provides necessary context.
+**Action:** Always implement explicit focus management (typically focusing the incoming section's heading) when transitioning views in single-page applications or multi-step wizards without full page reloads.
