@@ -1,0 +1,3 @@
+## 2024-03-12 - Manage focus in multi-step workflows
+**Learning:** In multi-step client-side rendered wizards, simply visually hiding the current step and showing the next step creates an accessibility trap. Screen readers and keyboard users lose their focus position because the previously focused element (e.g., the 'Next' button) becomes hidden (`display: none`), dropping them to the top of the document or into an undefined state.
+**Action:** When transitioning between logical steps or "pages" that do not involve a full page reload, explicitly manage focus by setting focus to a heading in the new step. Ensure that heading has `tabindex="-1"` so it can receive programmatic focus without entering the normal tab sequence.
