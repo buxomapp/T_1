@@ -1,0 +1,3 @@
+## 2024-03-15 - SPA Wizard Step Transition Focus
+**Learning:** In single-page application wizards where step transitions happen via DOM toggling rather than page loads, screen readers will not automatically announce the new context. Users are left unaware that the view has changed.
+**Action:** When hiding the current step and showing the next step, always shift programmatic focus to a logically appropriate element in the new view (such as the step header or an initial form control). Using `tabindex="-1"` on non-interactive elements like headers allows them to receive programmatic focus via JavaScript (`.focus()`).
