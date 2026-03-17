@@ -1,0 +1,3 @@
+## 2024-03-17 - Multi-step Wizard Focus Management
+**Learning:** When users navigate between logical steps in a single-page application wizard (like the Eyeglasses Designer), screen reader users and keyboard navigators lose context if focus remains on the button that triggered the change. Focus needs to be explicitly moved to the newly revealed content to maintain context and logical flow.
+**Action:** In multi-step flows, configure step headings with `tabindex="-1"` and programmatically set focus to them when they are revealed.
