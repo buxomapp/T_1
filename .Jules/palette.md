@@ -1,0 +1,3 @@
+## 2026-03-18 - SPA Wizard Navigation Focus Management
+**Learning:** In a single-page application (SPA) with a multi-step wizard, navigating between steps without reloading the page can leave screen readers in the previous context. Simply hiding the old step and showing the new step is insufficient for accessibility.
+**Action:** When transitioning between wizard steps, programmatically move focus to the primary heading (`<h3>`) of the newly visible step by adding `tabindex="-1"` to the heading and calling `.focus()` on it. Add `:focus { outline: none; }` to the heading in CSS to prevent a visible focus ring for sighted users, keeping the UI clean while providing the necessary context to assistive technologies.
