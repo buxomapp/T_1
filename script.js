@@ -75,14 +75,17 @@ const btnRestart = document.getElementById('restart');
 btnToHandles.addEventListener('click', () => {
     stepFrames.classList.add('hidden');
     stepHandles.classList.remove('hidden');
+    stepHandles.querySelector('h3').focus();
 });
 
 btnToFinish.addEventListener('click', () => {
     stepHandles.classList.add('hidden');
     stepFinish.classList.remove('hidden');
+    stepFinish.querySelector('h3').focus();
 });
 
 btnRestart.addEventListener('click', () => {
     stepFinish.classList.add('hidden');
     stepFrames.classList.remove('hidden');
+    stepFrames.querySelector('h3').focus();
 });
