@@ -1,0 +1,3 @@
+## 2024-05-24 - Preserving Accessibility Context in SPA Wizards
+**Learning:** When navigating between "steps" in a Single Page Application wizard, replacing content without managing focus leaves screen reader users at the top of the document or in a "lost" focus state. The previous step's buttons disappear, making it difficult to understand the new context.
+**Action:** When transitioning between logical sections of a wizard flow, apply `tabindex="-1"` to the new step's heading and use `.focus()` to programmatically move focus to it. This ensures screen readers announce the new section and users remain anchored in the correct flow.
