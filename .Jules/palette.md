@@ -1,0 +1,7 @@
+## 2024-05-18 - Single Page App Wizard Focus Management
+**Learning:** In single-page app flows where new "pages" or steps are revealed by toggling visibility classes (like removing `hidden`), screen readers are not inherently aware of the context switch. Relying solely on visual changes leads to poor accessibility, as the focus remains wherever the user last interacted, effectively getting lost.
+**Action:** Always programmatically manage focus during step transitions. Add `tabindex="-1"` to the primary heading (`h3`, `h2`, etc.) of each new section, and explicitly call `.focus()` on it when the step becomes visible. This ensures screen readers announce the new section and provides a logical starting point for keyboard navigation.
+
+## 2024-05-18 - Interactive Selection Buttons ARIA State Syncing
+**Learning:** Visual indicators of selection (like adding an `active` CSS class) are not conveyed to assistive technologies. Users relying on screen readers won't know which options are selected in custom control groups.
+**Action:** When creating custom interactive selection components (like frame or handle choice buttons), always pair the visual `active` state with an appropriate ARIA attribute, such as `aria-pressed="true"` for toggle buttons. Ensure this attribute is dynamically updated via JavaScript alongside the visual changes, toggling between `true` and `false` for all elements in the control group.
