@@ -37,8 +37,12 @@ document.querySelectorAll('.frame-btn').forEach(btn => {
         currentFrame = e.target.dataset.type;
 
         // Update active class
-        document.querySelectorAll('.frame-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.frame-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+        });
         e.target.classList.add('active');
+        e.target.setAttribute('aria-pressed', 'true');
 
         // Render
         renderEyeglasses(currentFrame, currentHandle);
@@ -51,8 +55,12 @@ document.querySelectorAll('.handle-btn').forEach(btn => {
         currentHandle = e.target.dataset.type;
 
         // Update active class
-        document.querySelectorAll('.handle-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.handle-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+        });
         e.target.classList.add('active');
+        e.target.setAttribute('aria-pressed', 'true');
 
         // Render
         renderEyeglasses(currentFrame, currentHandle);
@@ -75,14 +83,17 @@ const btnRestart = document.getElementById('restart');
 btnToHandles.addEventListener('click', () => {
     stepFrames.classList.add('hidden');
     stepHandles.classList.remove('hidden');
+    stepHandles.querySelector('h3').focus();
 });
 
 btnToFinish.addEventListener('click', () => {
     stepHandles.classList.add('hidden');
     stepFinish.classList.remove('hidden');
+    stepFinish.querySelector('h3').focus();
 });
 
 btnRestart.addEventListener('click', () => {
     stepFinish.classList.add('hidden');
     stepFrames.classList.remove('hidden');
+    stepFrames.querySelector('h3').focus();
 });
