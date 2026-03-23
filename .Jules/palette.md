@@ -1,0 +1,3 @@
+## 2024-05-19 - Screen Reader Navigation in SPA Modals/Steps
+**Learning:** During multi-step flows in a Single Page App (SPA), screen readers often lose context when the DOM swaps steps visually. They don't automatically know to read the new content.
+**Action:** When transitioning steps, programmatically focus a non-interactive element (like the step's `h3` heading, given `tabindex="-1"`) to announce the new context to screen reader users, while using `outline: none` to keep the visual design unchanged. Also, ensure interactive state indicators (like `active` class) are accompanied by matching ARIA states (like `aria-pressed`) that are updated dynamically.
